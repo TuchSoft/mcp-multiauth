@@ -4,6 +4,8 @@
 the same MCP server behind one stdio MCP server, injecting a required `account`
 parameter into every tool. Implemented identically in Python and Node.
 
+Maintained by [TuchSoft](https://github.com/TuchSoft) under the MIT license.
+
 ## Docs
 
 1) [`index.md`](index.md) — this file.
