@@ -1,0 +1,25 @@
+{
+  "server": {
+    "name": "n8n-multiauth",
+    "transport": "stdio",
+    "command": "npx",
+    "args": ["-y", "n8n-mcp"],
+    "env": {
+      "N8N_API_URL": "{account.url}",
+      "N8N_API_KEY": "{account.apiKey}"
+    }
+  },
+  "accounts": {
+    "personal": {
+      "url": "https://n8n.personal.example.com",
+      "apiKey": "${N8N_PERSONAL_API_KEY}"
+    },
+    "work": {
+      "url": "https://n8n.work.example.com",
+      "apiKey": "{file:~/.secrets/n8n_work.key}"
+    }
+  },
+  "accountParam": "account",
+  "pool": { "max": 8, "idleTtlSeconds": 120 },
+  "logging": { "level": "INFO" }
+}

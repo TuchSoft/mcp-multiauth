@@ -1,0 +1,13 @@
+{
+  "server": {
+    "name": "brevo-multiauth",
+    "transport": "streamable-http",
+    "url": "https://mcp.brevo.com/v1/brevo/mcp",
+    "auth": { "type": "bearer", "token": "{account.token}" }
+  },
+  "accounts": {
+    "primary": { "token": "{file:~/.secrets/brevo_primary.token}" },
+    "marketing": { "token": "${BREVO_MARKETING_TOKEN}" }
+  },
+  "logging": { "level": "INFO" }
+}

@@ -1,0 +1,20 @@
+{
+  "server": {
+    "name": "google-workspace-multiauth",
+    "transport": "stdio",
+    "command": "workspace-mcp",
+    "args": ["--transport", "stdio", "--tool-tier", "complete"],
+    "env": {
+      "GOOGLE_OAUTH_CLIENT_ID": "${GW_OAUTH_CLIENT_ID}",
+      "GOOGLE_OAUTH_CLIENT_SECRET": "${GW_OAUTH_CLIENT_SECRET}",
+      "GOOGLE_MCP_CREDENTIALS_DIR": "{account.credentialsDir}"
+    },
+    "auth": { "type": "args", "args": ["--single-user"] }
+  },
+  "accounts": {
+    "me": { "credentialsDir": "/root/.gws/me" },
+    "team": { "credentialsDir": "/root/.gws/team" }
+  },
+  "pool": { "max": 4, "idleTtlSeconds": 300 },
+  "logging": { "level": "INFO" }
+}

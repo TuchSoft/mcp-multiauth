@@ -1,0 +1,16 @@
+{
+  "server": {
+    "name": "everything-multiauth",
+    "transport": "stdio",
+    "command": "node",
+    "cwd": "node",
+    "args": ["node_modules/@modelcontextprotocol/server-everything/dist/index.js"],
+    "env": { "ACCOUNT_ID": "{account.id}" }
+  },
+  "accounts": {
+    "alpha": { "id": "alpha" },
+    "beta": { "id": "beta" }
+  },
+  "accountParam": "account",
+  "logging": { "level": "ERROR" }
+}

@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a reproducible bug in mcp-multiauth
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do **not** include real credentials, tokens, or
+        private URLs. Redact secrets from configs and logs.
+  - type: dropdown
+    id: implementation
+    attributes:
+      label: Implementation
+      description: Which package is affected?
+      options:
+        - Python
+        - Node
+        - Both
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Package version or commit SHA.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and its impact.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Minimal config (secrets redacted), command, and input.
+      placeholder: |
+        1. Config: ...
+        2. Command: ...
+        3. Call: ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: stderr output only. Remove credentials and private URLs.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python/Node version, and MCP host.
+      placeholder: "macOS 15, Node 24, Claude Desktop"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed all secrets and private data from this report.
+          required: true
+        - label: I searched existing issues and this is not a duplicate.
+          required: true

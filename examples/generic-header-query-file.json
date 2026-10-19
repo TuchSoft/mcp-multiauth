@@ -1,0 +1,28 @@
+{
+  "server": {
+    "name": "generic-multiauth",
+    "transport": "streamable-http",
+    "url": "https://api.example.com/mcp",
+    "auth": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "X-API-Key",
+      "value": "{account.apiKey}"
+    },
+    "headers": { "X-Client-Id": "{account.clientId}" },
+    "query": { "region": "{account.region}" }
+  },
+  "accounts": {
+    "eu": {
+      "region": "eu",
+      "clientId": "cid-eu",
+      "apiKey": "{file:~/.secrets/eu.key}"
+    },
+    "us": {
+      "region": "us",
+      "clientId": "cid-us",
+      "apiKey": "${US_API_KEY}"
+    }
+  },
+  "logging": { "level": "INFO" }
+}

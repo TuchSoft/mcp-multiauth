@@ -1,0 +1,57 @@
+{
+  "name": "mcp-multiauth",
+  "version": "1.0.0",
+  "description": "Unify multiple accounts of the same MCP server behind one stdio MCP server, adding an account parameter to every tool.",
+  "type": "module",
+  "license": "MIT",
+  "author": "TuchSoft (https://github.com/TuchSoft)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TuchSoft/mcp-multiauth.git",
+    "directory": "node"
+  },
+  "homepage": "https://github.com/TuchSoft/mcp-multiauth#readme",
+  "bugs": {
+    "url": "https://github.com/TuchSoft/mcp-multiauth/issues"
+  },
+  "bin": {
+    "mcp-multiauth": "src/cli.js"
+  },
+  "main": "src/proxy.js",
+  "exports": {
+    ".": "./src/proxy.js",
+    "./proxy": "./src/proxy.js",
+    "./config": "./src/config.js",
+    "./template": "./src/template.js",
+    "./auth": "./src/auth.js",
+    "./pool": "./src/pool.js",
+    "./upstream": "./src/upstream.js",
+    "./errors": "./src/errors.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "proxy",
+    "multi-account",
+    "stdio",
+    "authentication",
+    "tuchsoft"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.31.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/server-everything": "^2026.8.31"
+  }
+}
