@@ -43,18 +43,31 @@ real server stays the source of truth.
 
 ## Install
 
-Python (requires Python ≥ 3.10):
+This package is **not on PyPI and not on npm**. Both registry organizations charge a
+company a monthly subscription, i.e. a fee to distribute open source software under its
+own name, and we do not pay it. The packages are served from our own infrastructure:
+<https://tuchsoft.com/software/mcp-multiauth/>
+
+Python (requires Python ≥ 3.10), from our index:
 
 ```sh
-uvx mcp-multiauth --config ./config.json     # or
-pipx install mcp-multiauth                   # then: mcp-multiauth --config ./config.json
+pip install --extra-index-url https://tuchsoft.com/simple mcp-multiauth
+mcp-multiauth --config ./config.json
 ```
 
-Node (requires Node ≥ 20):
+Or straight from the wheel, or from the repository:
 
 ```sh
-npx mcp-multiauth --config ./config.json     # or
-npm install -g mcp-multiauth
+pip install https://tuchsoft.com/dist/mcp-multiauth/mcp_multiauth-1.0.1-py3-none-any.whl
+uvx --from "git+https://github.com/TuchSoft/mcp-multiauth.git#subdirectory=python" mcp-multiauth --config ./config.json
+```
+
+Node (requires Node ≥ 20), from a clone:
+
+```sh
+git clone https://github.com/TuchSoft/mcp-multiauth.git
+cd mcp-multiauth/node && npm ci
+node src/cli.js --config ./config.json
 ```
 
 ## Quickstart
@@ -150,7 +163,7 @@ examples/ Example configs
 docs/     Human-readable documentation
 ```
 
-Packages are published as `mcp-multiauth` on both [npm](https://www.npmjs.com/package/mcp-multiauth) and [PyPI](https://pypi.org/project/mcp-multiauth/).
+Packages are served from <https://tuchsoft.com/simple> (Python) and from this repository (Node). They are not published on PyPI or npm: see [Why this package is not on PyPI](https://tuchsoft.com/software/mcp-multiauth/) for the reason.
 
 ## Contributing
 

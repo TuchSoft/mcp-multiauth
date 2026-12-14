@@ -6,10 +6,13 @@ to every tool.
 
 ## Install
 
+Not on npm. Clone the repository and run it from `node/`:
+
 ```sh
-npx mcp-multiauth --config ./config.json
-# or
-npm install -g mcp-multiauth
+git clone https://github.com/TuchSoft/mcp-multiauth.git
+cd mcp-multiauth/node
+npm ci
+node src/cli.js --config ./config.json
 ```
 
 ## Config

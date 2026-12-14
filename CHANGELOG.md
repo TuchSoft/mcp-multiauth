@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-15
+
+### Changed
+
+1) The READMEs no longer claim that the packages are published on PyPI and npm. Both registry organizations charge a company a monthly subscription, so distribution happens from TuchSoft's own index; the install commands in the repository now match the only supported path.
+
 ## [1.0.1] - 2026-12-15
 
 ### Fixed
@@ -41,6 +47,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 9) Offline test suites built on the official `@modelcontextprotocol/server-everything` fixture.
 10) Documentation covering architecture, configuration, authentication, and testing.
 
-[Unreleased]: https://github.com/TuchSoft/mcp-multiauth/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/TuchSoft/mcp-multiauth/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/TuchSoft/mcp-multiauth/releases/tag/v1.0.2
 [1.0.1]: https://github.com/TuchSoft/mcp-multiauth/releases/tag/v1.0.1
 [1.0.0]: https://github.com/TuchSoft/mcp-multiauth/releases/tag/v1.0.0

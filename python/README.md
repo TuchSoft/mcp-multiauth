@@ -6,10 +6,15 @@ to every tool.
 
 ## Install
 
+Not on PyPI: a company would have to pay for an organization page, i.e. pay to distribute
+open source under its own name. The package is served from our own index.
+
 ```sh
-uvx mcp-multiauth --config ./config.json
-# or
-pipx install mcp-multiauth
+pip install --extra-index-url https://tuchsoft.com/simple mcp-multiauth
+# or straight from the wheel
+pip install https://tuchsoft.com/dist/mcp-multiauth/mcp_multiauth-1.0.1-py3-none-any.whl
+# or from the repository
+uvx --from "git+https://github.com/TuchSoft/mcp-multiauth.git#subdirectory=python" mcp-multiauth --config ./config.json
 ```
 
 ## Run
