@@ -11,7 +11,7 @@ import {
 
 import { MissingAccountError, UnknownAccountError } from "./errors.js";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 
 export function injectAccount(tools, param, names, required) {
   return tools.map((tool) => {

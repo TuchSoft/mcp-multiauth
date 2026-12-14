@@ -4,6 +4,7 @@
  * (mirrors python/src/mcp_multiauth/cli.py).
  */
 
+import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 
@@ -99,7 +100,21 @@ export async function main(argv = process.argv.slice(2)) {
   return 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+/**
+ * True when this file was executed directly. npm installs the package bin as a
+ * symlink (node_modules/.bin/mcp-multiauth), so process.argv[1] can be a
+ * different path than import.meta.url: compare the resolved real paths.
+ */
+function isEntryPoint() {
+  if (!process.argv[1]) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href;
+  } catch {
+    return false;
+  }
+}
+
+if (isEntryPoint()) {
   main()
     .then((code) => {
       if (code) process.exit(code);

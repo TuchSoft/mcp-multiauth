@@ -14,7 +14,7 @@ import { ToolListChangedNotificationSchema } from "@modelcontextprotocol/sdk/typ
 import { UpstreamError } from "./errors.js";
 import { log, redactUrl } from "./log.js";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 function finalUrl(url, query) {
   if (!query || !Object.keys(query).length) return url;

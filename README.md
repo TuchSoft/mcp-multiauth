@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](python/)
-[![Node 18+](https://img.shields.io/badge/node-18%2B-339933.svg)](node/)
+[![Node 20+](https://img.shields.io/badge/node-20%2B-339933.svg)](node/)
 [![MCP stdio](https://img.shields.io/badge/MCP-stdio-6E56CF.svg)](https://modelcontextprotocol.io)
 [![GitHub stars](https://img.shields.io/github/stars/TuchSoft/mcp-multiauth?style=social)](https://github.com/TuchSoft/mcp-multiauth)
 
@@ -50,7 +50,7 @@ uvx mcp-multiauth --config ./config.json     # or
 pipx install mcp-multiauth                   # then: mcp-multiauth --config ./config.json
 ```
 
-Node (requires Node ≥ 18):
+Node (requires Node ≥ 20):
 
 ```sh
 npx mcp-multiauth --config ./config.json     # or
