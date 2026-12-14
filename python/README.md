@@ -1,6 +1,6 @@
 # mcp-multiauth (Python)
 
-Python implementation of [`mcp-multiauth`](../README.md): unify multiple accounts
+Python implementation of [`mcp-multiauth`](https://github.com/TuchSoft/mcp-multiauth#readme): unify multiple accounts
 of the same MCP server behind one stdio MCP server, adding an `account` parameter
 to every tool.
 
@@ -18,7 +18,7 @@ pipx install mcp-multiauth
 mcp-multiauth --config ./config.json
 ```
 
-Configuration and authentication are documented in [`../docs/`](../docs/index.md).
+Configuration and authentication are documented in the [docs](https://github.com/TuchSoft/mcp-multiauth/blob/main/docs/index.md).
 
 ## Develop / test
 

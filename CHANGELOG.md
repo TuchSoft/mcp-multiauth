@@ -6,6 +6,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-15
+
+### Fixed
+
+1) The Node CLI did nothing when run through the npm `.bin` symlink: the entry guard compared `import.meta.url` with the symlink path and never matched. It now resolves the real path.
+2) `python/README.md` and `node/README.md` linked outside their package with relative paths, which render broken on a registry page.
+
+### Changed
+
+1) Node floor raised to 20: the MCP SDK's HTTP transports pull `@hono/node-server`, which requires Node 20.
+2) Versions derive from a single place per implementation (`__version__` in Python, `VERSION` in Node), so the CLI and the MCP handshake cannot drift from the package metadata.
+
+### Added
+
+1) Continuous integration for both implementations: pytest on Python 3.10-3.13 with a build and `twine check`, `node --test` on Node 20, 22 and 24 with a tarball inspection.
+2) 48 Python tests (101 total) covering the CLI, configuration loading, log redaction, the account parameter, upstream connection errors and the error contracts.
+3) A regression test for the npm bin symlink.
+4) A configuration example in the Node package README.
+
+
 ## [1.0.0] - 2026-10-20
 
 ### Added
@@ -21,5 +41,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 9) Offline test suites built on the official `@modelcontextprotocol/server-everything` fixture.
 10) Documentation covering architecture, configuration, authentication, and testing.
 
-[Unreleased]: https://github.com/TuchSoft/mcp-multiauth/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/TuchSoft/mcp-multiauth/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/TuchSoft/mcp-multiauth/releases/tag/v1.0.1
 [1.0.0]: https://github.com/TuchSoft/mcp-multiauth/releases/tag/v1.0.0

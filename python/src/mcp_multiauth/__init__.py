@@ -1,5 +1,7 @@
 """mcp-multiauth: unify multiple accounts of one MCP server behind stdio."""
 
+__version__ = "1.0.1"
+
 from .config import Config, load
 from .errors import (
     AuthError,
@@ -20,5 +22,3 @@ __all__ = [
     "MissingAccountError",
     "UpstreamError",
 ]
-
-__version__ = "1.0.0"

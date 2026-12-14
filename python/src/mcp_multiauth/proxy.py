@@ -14,6 +14,7 @@ from typing import Any
 import mcp.types as types
 from mcp.server.lowlevel import NotificationOptions, Server
 
+from . import __version__
 from .config import Config
 from .errors import MissingAccountError, UnknownAccountError
 from .log import get_logger
@@ -21,7 +22,7 @@ from .pool import Pool
 
 log = get_logger()
 
-VERSION = "1.0.0"
+VERSION = __version__
 
 
 def inject_account(

@@ -1,6 +1,6 @@
 [project]
 name = "mcp-multiauth"
-version = "1.0.0"
+version = "1.0.1"
 description = "Unify multiple accounts of the same MCP server behind one stdio MCP server, adding an account parameter to every tool."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -8,10 +8,15 @@ license = { file = "LICENSE" }
 authors = [{ name = "TuchSoft", url = "https://github.com/TuchSoft" }]
 keywords = ["mcp", "modelcontextprotocol", "proxy", "multi-account", "stdio"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Software Development :: Libraries",
 ]
 dependencies = ["mcp>=2.0"]
@@ -38,5 +43,6 @@ packages = ["src/mcp_multiauth"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 pythonpath = ["."]

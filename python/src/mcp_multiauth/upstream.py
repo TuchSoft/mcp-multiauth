@@ -24,6 +24,7 @@ from mcp.client.session import IncomingMessage
 from mcp.client.sse import sse_client
 from mcp.client.stdio import stdio_client
 
+from . import __version__
 from .config import ServerSpec
 from .errors import UpstreamError
 from .log import get_logger, redact_url
@@ -88,7 +89,7 @@ class Upstream:
                         write,
                         read_timeout_seconds=self.call_timeout,
                         client_info=types.Implementation(
-                            name="mcp-multiauth", version="1.0.0"
+                            name="mcp-multiauth", version=__version__
                         ),
                         message_handler=self._on_message,
                     )

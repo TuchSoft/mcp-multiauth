@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
-from mcp_multiauth.config import from_dict
-from mcp_multiauth.errors import ConfigError
+from mcp_multiauth.config import from_dict, load
+from mcp_multiauth.errors import AuthError, ConfigError
 
 
 def test_c01_valid_stdio_config():
@@ -186,3 +188,143 @@ def test_c16_auth_args_appended_after_explicit():
         }
     )
     assert cfg.accounts["a"].spec.args == ["base", "--token", "T"]
+
+
+# -- file loading and remaining validation paths -------------------------
+
+
+def test_c17_load_reads_file(tmp_path):
+    path = tmp_path / "config.json"
+    path.write_text(
+        json.dumps(
+            {
+                "server": {"transport": "stdio", "command": "node"},
+                "accounts": {"beta": {}, "alpha": {}},
+            }
+        )
+    )
+    cfg = load(str(path))
+    assert cfg.account_names == ["alpha", "beta"]
+
+
+def test_c18_load_missing_file_is_config_error(tmp_path):
+    path = tmp_path / "missing.json"
+    with pytest.raises(ConfigError) as exc:
+        load(str(path))
+    assert "cannot read config file" in str(exc.value)
+    assert str(path) in str(exc.value)
+
+
+def test_c19_load_invalid_json_is_config_error(tmp_path):
+    path = tmp_path / "broken.json"
+    path.write_text("not json at all")
+    with pytest.raises(ConfigError) as exc:
+        load(str(path))
+    assert "is not valid JSON" in str(exc.value)
+
+
+def test_c20_root_must_be_an_object():
+    with pytest.raises(ConfigError):
+        from_dict([])
+
+
+def test_c21_logging_configuration():
+    cfg = from_dict(
+        {
+            "server": {"transport": "stdio", "command": "node"},
+            "accounts": {"a": {}},
+            "logging": {"level": "DEBUG", "file": "/tmp/mma.log"},
+        }
+    )
+    assert cfg.log_level == "DEBUG"
+    assert cfg.log_file == "/tmp/mma.log"
+
+
+def test_c22_logging_must_be_object():
+    with pytest.raises(ConfigError):
+        from_dict(
+            {
+                "server": {"transport": "stdio", "command": "node"},
+                "accounts": {"a": {}},
+                "logging": "verbose",
+            }
+        )
+
+
+def test_c23_pool_max_must_be_positive():
+    with pytest.raises(ConfigError):
+        from_dict(
+            {
+                "server": {"transport": "stdio", "command": "node"},
+                "accounts": {"a": {}},
+                "pool": {"max": 0},
+            }
+        )
+
+
+def test_c24_pool_value_must_be_numeric():
+    with pytest.raises(ConfigError):
+        from_dict(
+            {
+                "server": {"transport": "stdio", "command": "node"},
+                "accounts": {"a": {}},
+                "pool": {"max": "many"},
+            }
+        )
+
+
+def test_c25_account_param_must_be_non_empty():
+    with pytest.raises(ConfigError):
+        from_dict(
+            {
+                "server": {"transport": "stdio", "command": "node"},
+                "accounts": {"a": {}},
+                "accountParam": "",
+            }
+        )
+
+
+def test_c26_default_account_must_be_a_string():
+    with pytest.raises(ConfigError):
+        from_dict(
+            {
+                "server": {"transport": "stdio", "command": "node"},
+                "accounts": {"a": {}},
+                "defaultAccount": 1,
+            }
+        )
+
+
+def test_c27_server_name_defaults_to_package_name():
+    cfg = from_dict(
+        {"server": {"transport": "stdio", "command": "node"}, "accounts": {"a": {}}}
+    )
+    assert cfg.server_name == "mcp-multiauth"
+
+
+def test_c28_http_rejects_env_auth():
+    with pytest.raises(AuthError):
+        from_dict(
+            {
+                "server": {
+                    "transport": "sse",
+                    "url": "http://x",
+                    "auth": {"type": "env", "env": {"TOKEN": "{account.token}"}},
+                },
+                "accounts": {"a": {"token": "T"}},
+            }
+        )
+
+
+def test_c29_stdio_rejects_headers_from_auth():
+    with pytest.raises(AuthError):
+        from_dict(
+            {
+                "server": {
+                    "transport": "stdio",
+                    "command": "node",
+                    "auth": {"type": "bearer", "token": "{account.token}"},
+                },
+                "accounts": {"a": {"token": "T"}},
+            }
+        )

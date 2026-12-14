@@ -136,11 +136,13 @@ async def proxy_session(config: dict, env: dict | None = None):
     os.close(fd)
     with open(path, "w") as fh:
         json.dump(config, fh)
-    process_env = {
-        **os.environ,
-        "PYTHONPATH": str(PY_SRC),
-        **(env or {}),
-    }
+    process_env = {**os.environ, **(env or {})}
+    # Only force the source tree when that is what the test process imported;
+    # with an installed wheel the subprocess must import the wheel.
+    import mcp_multiauth
+
+    if PY_SRC in Path(mcp_multiauth.__file__).resolve().parents:
+        process_env["PYTHONPATH"] = str(PY_SRC)
     params = StdioServerParameters(
         command=sys.executable,
         args=["-m", "mcp_multiauth", "--config", path],
